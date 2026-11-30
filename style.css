@@ -1,50 +1,286 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-body {
-    font-family: 'Times New Roman', Times, serif;
-background: #f0cc00;
-background: linear-gradient(157deg, rgba(240, 204, 0, 1) 0%, rgba(207, 129, 4, 1) 50%, rgba(237, 119, 83, 1) 100%);
+/* RESETS */
+
+html, body {
+	height: 100%;
 }
 
-.box1, .box2, .box3 {
-    height: 200px;
-    width: 200px;
-    margin: 0 auto;
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  border: none;
+  box-sizing: border-box;
+  list-style: none;
 }
-img {
-    width: 100%;
-    height: auto;
+
+article, aside, details, figcaption, figure,
+footer, header, main, menu, nav, section, summary {
+  display: block;
 }
-.boxes {
-    width: 100%;
-    height: 100vh;
+
+
+
+/* BASE */
+
+body {
+  font-size: 18px;
+  line-height: 1.6;
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  background-color: #feffe2;
+  animation-name: backgroundColorPalette;
+	animation-duration: 60s;
+	animation-iteration-count: infinite;
+	animation-direction: alternate;
+	animation-timing-function: linear; 
+	/* linear is enabled default, it’s not necessary to add it make it work but it can make your code more expressive */
 }
-.sticky-text {
-    width: 100%;
-    height: 100vh;
-/* borders to see where the sections start and end */
- 
+@keyframes backgroundColorPalette {
+	0% {
+		background: #f4ffe6;
+	}
+	25% {
+		background: #fff0fc;
+	}
+	50% {
+		background: #dbfffe;
+	}
+	75% {
+		background: #fcffd4;
+	}
+	100% {
+		background: #f5f2ff;
+	}
 }
+
+
+b, strong {
+  font-weight: normal;
+}
+
+i, em {
+  font-style: italic;
+}
+
+p:first-child {
+	margin-top: 0;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
 p {
-    color: white;
-    text-align: center;
-    font-size: 5vw;
-    position: sticky;
-    top: 50vh;
+  margin-bottom: 1em;
 }
-.small {
-    font-size: 2vw;
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: normal;
+  line-height: 1.3;
+  margin-bottom: 1em;
+  font-size: 2em;
 }
-.box4 {
-    height: 100px;
-    width: 100px;
-    margin: 50px auto;
-    position: sticky;
-    top: 70vh;
+
+a {
+  text-decoration: none;
+  color: black;
 }
-.small:hover {
-    cursor: pointer;
+
+a:hover {
+  text-decoration: none;
+  /* background: #FDEE2F; */
 }
+
+a:active { color: black; }
+a:visited { color: black; }
+
+hr {
+  margin: 2em 0;
+  border: 0;
+  border-bottom: 1px dotted #666666;
+}
+
+img {
+  border-style: none;
+  max-width: 100%;
+}
+
+.clearer {
+  clear: both;
+}
+
+
+#container {
+  max-width: 1300px;
+  margin: 0 auto 0 auto;
+  padding:0 50px;
+position: relative;
+display: flex;
+}
+
+#sidebar {
+  height: 100vh;
+  width: 15%;
+position: fixed;
+padding-top: 2em;
+}
+#content {
+  width: 75%;
+  position: relative;
+  left: 25%;
+  padding-top: 2em;
+}
+
+#content h2 {
+  font-size: 1.4em;
+  display: block;
+  padding-top: 1em;
+  margin-top: 2em;
+  border-top: 1px dotted #666666;
+  position: relative;
+}
+
+#content h2::before {
+  content: " ";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  border-top: 1px dotted #EDEDED;
+}
+
+#content h3 {
+  font-size: 1em;
+  display: inline-block;
+  background: #bbff00;
+  padding: 5px 6px 2px;
+  margin-top: 0;
+  margin-bottom: 1.25em;
+}
+#content ol li {
+  list-style-type:decimal;
+  list-style-position:outside;
+}
+#content ul,
+#content ol {
+  margin-bottom: 1em;
+  margin-left: 2em;
+}
+#content li {
+  list-style-type: disc;
+  margin-left: 1em;
+	margin-bottom: 5px;
+}
+#content ul ul li {
+  margin-left: 3em;
+  list-style-type: circle;
+	margin-bottom: 5px;
+}
+#content a {
+  color: blue;
+  border-bottom: 1px solid blue;
+}
+#content a:hover {
+  background: transparent;
+}
+.anchor {
+  height: 2em;
+}
+#sidebar a {
+color: #666;
+}
+#sidebar a:hover {
+color: blue;
+}
+#sidebar .text {
+	padding-right: 1em;
+}
+
+#sidebar h2 {
+	font-size: 1.4em;
+  }
+
+
+#sidebar p {
+  margin: 0;
+  padding: 0;
+}
+
+
+.section {
+  margin-top: 2em;
+  margin-bottom: 1em;
+  display: inline-block;
+  border-bottom: 1px dotted #666666;
+}
+
+
+nav.menu ul li {
+  list-style-type: none;
+margin-bottom: 0.5em;
+}
+
+nav.menu ul li a {
+	border-bottom: 2px solid #bbff00;
+}
+
+body#welcome nav.menu ul li a.welcome, 
+body#calendar nav.menu ul li a.calendar, 
+body#exercises nav.menu ul li a.exercises, 
+body#journals nav.menu ul li a.journals, 
+body#projects nav.menu ul li a.projects, 
+body#resources nav.menu ul li a.resources {
+	border-bottom: 2px solid #ff00d9;
+}
+
+nav.menu ul li a.icon {
+	border-color: transparent;
+}
+
+nav.menu ul li a.icon img {
+	max-height: 2em;
+}
+
+footer {
+  position: absolute;
+  bottom: 5%;
+}
+
+
+
+
+/* MEDIA QUERIES */
+
+@media screen and (max-width: 800px) {
+
+
+  #container {
+    max-width: 1300px;
+    margin: 0 auto 0 auto;
+    padding:0 50px;
+  position: relative;
+  display: block;
+  }
+  
+  
+  #sidebar {
+    height:auto;
+    width: 100%;
+  padding-top: 2em;
+  position: static;
+  }
+  #content {
+    width: 100%;
+    position: static;
+    left: 0;
+    padding-top: 4em;
+  }
+	footer {
+		display: none;
+	}
+  
+}
+
+
+
+
